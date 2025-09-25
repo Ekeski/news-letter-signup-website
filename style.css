@@ -1,0 +1,271 @@
+/* Basic reset and font imports */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif; /* Use a similar font or import the actual one */
+    background-color: hsl(235, 18%, 26%); /* Dark gray background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: hsl(234, 29%, 20%); /* Dark Slate Grey for text */
+}
+
+/* Main container styles for desktop view */
+.container {
+    background-color: #fff;
+    display: flex;
+    border-radius: 20px;
+    padding: 20px;
+    max-width: 900px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.newsletter-content {
+    padding: 40px;
+    flex: 1;
+}
+
+.newsletter-content h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.newsletter-content p {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.checklist {
+    list-style: none;
+    margin-bottom: 40px;
+}
+
+.checklist li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 15px; /* Space between checkmark and text */
+}
+
+.checklist li img {
+    width: 20px;
+    height: 20px;
+}
+
+/* Form styling */
+#newsletter-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.spread {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+#newsletter-form label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+#newsletter-form input {
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid hsl(231, 7%, 60%);
+    margin-bottom: 20px;
+}
+
+#newsletter-form input:focus {
+    outline: none;
+    border-color: hsl(234, 29%, 20%);
+}
+
+#newsletter-form input.error {
+    background-color: hsl(4, 100%, 67%, 0.1);
+    border-color: hsl(4, 100%, 67%);
+    color: hsl(4, 100%, 67%);
+}
+
+.error-text {
+    color: hsl(4, 100%, 67%);
+    font-size: 0.8rem;
+    font-weight: 700;
+    visibility: hidden;
+    margin-bottom: 5px;
+}
+
+.error-text.visible {
+    visibility: visible;
+}
+
+.subscribe-btn {
+    padding: 15px;
+    border-radius: 8px;
+    border: none;
+    background-color: hsl(234, 29%, 20%);
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.subscribe-btn:hover {
+    background: linear-gradient(to right, hsl(354, 73%, 64%), hsl(13, 93%, 67%));
+    box-shadow: 0 5px 15px rgba(255, 98, 87, 0.4);
+}
+
+/* Image section for desktop */
+.newsletter-image {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.newsletter-image img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Success message modal */
+.success-message {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* background-color: rgba(0, 0, 0, 0.5); */
+    background-color: hsl(235, 18%, 26%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 1;
+    transition: opacity 0.5s ease;
+}
+
+.success-message.out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+.success-message.hidden {
+    display: none;
+}
+
+.success-modal {
+    background-color: #fff;
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 450px;
+    text-align: left;
+    opacity: 1;
+    transition: opacity 0.5s ease;
+}
+
+.success-modal h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.success-modal p {
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.success-modal img {
+    width: 60px;
+    height: 60px;
+}
+
+
+.dismiss-btn {
+    width: 100%;
+    padding: 15px;
+    border-radius: 8px;
+    border: none;
+    background-color: hsl(234, 29%, 20%);
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.dismiss-btn:hover {
+    background: linear-gradient(to right, hsl(354, 73%, 64%), hsl(13, 93%, 67%));
+    box-shadow: 0 5px 15px rgba(255, 98, 87, 0.4);
+}
+
+/* Responsive design for tablets and mobile */
+@media (max-width: 768px) {
+    body {
+        background-color: #fff; /* White background for mobile view */
+        align-items: flex-start;
+        padding: 0;
+    }
+
+    .container {
+        flex-direction: column-reverse; /* Reorder form and image for mobile */
+        padding: 0;
+        border-radius: 0;
+        box-shadow: none;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .newsletter-content {
+        padding: 40px 20px;
+    }
+
+    .newsletter-image {
+        /* width: 100%; */
+        height: 80px; /* Adjust height as needed */
+       
+        border-radius: 0;
+    }
+    
+    .newsletter-image img {
+        /* display: none; */
+        height: 50vh;
+        width: 100%;
+        background-size: cover;
+        background-position: center;
+        object-fit: cover;
+    }
+
+    .success-message {
+        height: 100vh;
+        background-color: #fff;
+        padding: 20px;
+        opacity: 1;
+        transition: opacity 0.5s ease;
+    }
+
+
+
+    .success-modal {
+        max-width: 100%;
+        /* padding: 0; */
+        border-radius: 0;
+        /* text-align: left; */
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    } 
+
+    .success-modal .dismiss-btn {
+         margin-top: auto; /* Push dismiss button to the bottom  */
+     } 
+}
